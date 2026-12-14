@@ -111,6 +111,59 @@
     }
   }
 
+
+  /* round table: team seated around Shinod, rotating */
+  var rt = document.querySelector('[data-rt]');
+  if (rt) {
+    var seats = [].slice.call(rt.querySelectorAll('.rt-seat'));
+    var nameEl = rt.querySelector('[data-rt-name]'), roleEl = rt.querySelector('[data-rt-role]'), cap = rt.querySelector('.rt-caption');
+    var N = seats.length, off = Math.PI / 2, speed = reduce ? 0 : 0.00011, hover = false, drag = null, last = performance.now(), cur = null, W = 0, H = 0;
+    function size() {
+      W = rt.clientWidth; H = rt.clientHeight;
+      rt.style.setProperty('--h', Math.max(44, Math.min(98, W * (W < 700 ? 0.12 : 0.085))) + 'px');
+      var tb = rt.querySelector('.rt-table');
+      tb.style.left = '50%'; tb.style.top = (H * 0.58) + 'px';
+      tb.style.width = (W * 0.41 * 2 * 0.86) + 'px'; tb.style.height = (H * 0.25 * 2 * 0.86) + 'px';
+    }
+    size(); window.addEventListener('resize', size);
+    function layout() {
+      var cx = W / 2, cy = H * 0.58, rx = W * 0.41, ry = H * 0.25, h = parseFloat(getComputedStyle(rt).getPropertyValue('--h'));
+      var best = -2, bestSeat = null;
+      seats.forEach(function (s, i) {
+        var a = off + i * 2 * Math.PI / N, sn = Math.sin(a), depth = (sn + 1) / 2;
+        var x = cx + Math.cos(a) * rx, y = cy + sn * ry;
+        var sc = 0.62 + depth * 0.5;
+        s.style.transform = 'translate(' + (x - h / 2) + 'px,' + (y - h * 0.92) + 'px) scale(' + sc.toFixed(3) + ')';
+        s.style.zIndex = sn < 0 ? Math.round(10 + depth * 30) : Math.round(60 + depth * 40);
+        s.classList.toggle('back', sn < -0.2);
+        if (sn > best) { best = sn; bestSeat = s; }
+      });
+      if (bestSeat !== cur) {
+        if (cur) cur.classList.remove('spot');
+        cur = bestSeat; cur.classList.add('spot');
+        nameEl.textContent = cur.getAttribute('data-name');
+        roleEl.textContent = cur.getAttribute('data-role');
+        cap.classList.remove('swap'); void cap.offsetWidth; cap.classList.add('swap');
+      }
+    }
+    function frame(t) {
+      var dt = Math.min(t - last, 60); last = t;
+      if (!drag) off += (hover ? speed * 0.15 : speed) * dt;
+      layout();
+      requestAnimationFrame(frame);
+    }
+    rt.addEventListener('mouseenter', function () { hover = true; });
+    rt.addEventListener('mouseleave', function () { hover = false; });
+    rt.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, off: off }; rt.classList.add('dragging'); rt.setPointerCapture(e.pointerId); });
+    rt.addEventListener('pointermove', function (e) { if (drag) off = drag.off + (e.clientX - drag.x) / (W * 0.41); });
+    function end() { drag = null; rt.classList.remove('dragging'); }
+    rt.addEventListener('pointerup', end); rt.addEventListener('pointercancel', end);
+    seats.forEach(function (s, i) {
+      s.addEventListener('focus', function () { off = Math.PI / 2 - i * 2 * Math.PI / N; });
+    });
+    layout(); requestAnimationFrame(frame);
+  }
+
   /* forms */
   document.querySelectorAll('form[data-ajax]').forEach(function (form) {
     form.addEventListener('submit', function (e) {
