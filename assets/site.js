@@ -123,11 +123,11 @@
       rt.style.setProperty('--h', Math.max(44, Math.min(98, W * (W < 700 ? 0.12 : 0.085))) + 'px');
       var tb = rt.querySelector('.rt-table');
       tb.style.left = '50%'; tb.style.top = (H * 0.58) + 'px';
-      tb.style.width = (W * 0.41 * 2 * 0.86) + 'px'; tb.style.height = (H * 0.25 * 2 * 0.86) + 'px';
+      tb.style.width = (W * (W < 700 ? 0.37 : 0.41) * 2 * 0.86) + 'px'; tb.style.height = (H * 0.25 * 2 * 0.86) + 'px';
     }
     size(); window.addEventListener('resize', size);
     function layout() {
-      var cx = W / 2, cy = H * 0.58, rx = W * 0.41, ry = H * 0.25, h = parseFloat(getComputedStyle(rt).getPropertyValue('--h'));
+      var cx = W / 2, cy = H * 0.58, rx = W * (W < 700 ? 0.37 : 0.41), ry = H * 0.25, h = parseFloat(getComputedStyle(rt).getPropertyValue('--h'));
       var best = -2, bestSeat = null;
       seats.forEach(function (s, i) {
         var a = off + i * 2 * Math.PI / N, sn = Math.sin(a), depth = (sn + 1) / 2;

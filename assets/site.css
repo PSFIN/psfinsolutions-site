@@ -440,7 +440,7 @@ a:hover>.arr,button:hover>.arr{transform:translateX(4px)}
   .tz-split{grid-template-columns:1fr}
 }
 @media (max-width:760px){
-  .rt{aspect-ratio:1/0.95;width:112%;margin:0 -6%}
+  .rt{aspect-ratio:1/0.95;width:100%;margin:0}
   .rt-hint{display:none}
   .rt-caption{min-width:0;bottom:-15%}
   .rt{margin-bottom:18%}
@@ -453,3 +453,10 @@ a:hover>.arr,button:hover>.arr{transform:translateX(4px)}
 .rt-seat:hover,.rt-seat:focus{z-index:110!important}
 .rt-caption{z-index:130;pointer-events:none}
 .rt-table img{display:none}
+
+/* stop anything spilling sideways */
+html,body{overflow-x:clip;max-width:100%}
+.hero,.rt-hero,.sec,.foot,main{overflow-x:clip}
+.rt-seat figcaption{visibility:hidden}
+.rt-seat:hover figcaption,.rt-seat:focus figcaption{visibility:visible}
+@supports not (overflow:clip){html,body,.hero,.sec,main{overflow-x:hidden}}
