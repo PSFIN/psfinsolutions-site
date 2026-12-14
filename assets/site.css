@@ -419,7 +419,7 @@ a:hover>.arr,button:hover>.arr{transform:translateX(4px)}
 .rt-seat .ini{display:grid;place-items:center;font:italic 400 calc(var(--h)*.5) var(--serif);color:var(--paper);background:var(--violet)}
 .rt-seat.back img,.rt-seat.back .ini{filter:saturate(.6) brightness(.85)}
 .rt-seat.spot img,.rt-seat.spot .ini,.rt-seat:hover img,.rt-seat:focus img{box-shadow:0 0 0 3px var(--lime),0 0 0 9px rgba(194,222,85,.3),0 16px 26px -8px rgba(27,18,48,.6);filter:none}
-.rt-seat figcaption{position:absolute;left:50%;top:calc(100% + 8px);transform:translate(-50%,6px);white-space:nowrap;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:4px 10px;display:grid;text-align:center;line-height:1.2;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s var(--ease)}
+.rt-seat figcaption{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translate(-50%,-6px);white-space:nowrap;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:4px 10px;display:grid;text-align:center;line-height:1.2;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s var(--ease)}
 .rt-seat:hover figcaption,.rt-seat:focus figcaption{opacity:1;transform:translate(-50%,0)}
 .rt-seat b{font:400 1.05rem var(--serif)}
 .rt-seat figcaption span{font:.56rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--violet)}
@@ -447,3 +447,9 @@ a:hover>.arr,button:hover>.arr{transform:translateX(4px)}
 }
 
 @media (max-width:760px){.rt{margin-top:0}}
+
+/* tag shows above the head; the front seat already has the big caption */
+.rt-seat.spot figcaption{display:none}
+.rt-seat:hover,.rt-seat:focus{z-index:110!important}
+.rt-caption{z-index:130;pointer-events:none}
+.rt-table img{display:none}
