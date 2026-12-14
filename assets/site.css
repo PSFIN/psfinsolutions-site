@@ -389,17 +389,17 @@ a:hover>.arr,button:hover>.arr{transform:translateX(4px)}
 
 /* ===== round table hero ===== */
 .rt-hero{padding-bottom:60px}
-.rt-hero{padding-top:115px}
+.rt-hero{padding-top:100px}
 .rt-hero .hero-grid{grid-template-columns:1fr;gap:10px;justify-items:center;text-align:center}
-.rt-hero .display{font-size:clamp(2.6rem,5.6vw,5.4rem);margin-bottom:18px}
+.rt-hero .display{font-size:clamp(2.6rem,5vw,4.8rem);margin-bottom:0}
 .rt-hero .hero-lead{max-width:680px}
-.rt-after{display:grid;justify-items:center;gap:30px}
+.rt-after{display:grid;justify-items:center;gap:26px;margin-top:20px}
 .rt-after .hero-cta{margin:0}
 .rt-hero .hero-k{justify-content:center}
 .rt-hero .hero-lead{margin:0 auto}
 .rt-hero .hero-cta{justify-content:center;margin:26px 0 0}
 .rt-hero .hero-proof{margin-top:10px}
-.rt{position:relative;width:min(1120px,100%);aspect-ratio:1/0.56;margin-top:-10px;--h:84px;touch-action:pan-y;user-select:none;cursor:grab;animation:fade 1.2s .3s var(--ease) both}
+.rt{position:relative;width:min(1120px,100%);aspect-ratio:1/0.56;margin-top:-40px;--h:84px;touch-action:pan-y;user-select:none;cursor:grab;animation:fade 1.2s .3s var(--ease) both}
 .rt.dragging{cursor:grabbing}
 .rt-glow{position:absolute;left:50%;top:52%;width:95%;height:80%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(194,222,85,.35),rgba(107,71,173,.12) 60%,transparent);filter:blur(10px);z-index:0}
 .rt-shadow{position:absolute;left:50%;top:82%;width:74%;height:16%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(27,18,48,.38),transparent);filter:blur(6px);z-index:1}
@@ -445,3 +445,5 @@ a:hover>.arr,button:hover>.arr{transform:translateX(4px)}
   .rt-caption{min-width:0;bottom:-15%}
   .rt{margin-bottom:18%}
 }
+
+@media (max-width:760px){.rt{margin-top:0}}
